@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajahi Warisan Budaya Jawa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <!-- Tambahkan Font Awesome untuk ikon media sosial -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Variabel Warna */
+        :root {
+            --color-primary-dark: #D46C49; /* Coklat Tua/Merah Bata */
+            --color-primary-light: #D46C49; /* Oranye/Salmon */
+            --color-accent: #E76F51; /* Merah Oranye untuk Aksen */
+            --color-text-dark: #333333;
+            --color-text-light: #ffffff;
+            --color-bg-white: #ffffff;
+            --color-bg-light: #F7F5F2; /* Krem pucat untuk section putih */
+            --color-footer-bg: var(--color-bg-white); /* REVISI: Menggunakan warna putih */
+            --color-footer-text: var(--color-text-dark); /* Teks gelap di background terang */
+        }
+
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'nunito sans', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background-color: var(--color-bg-white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: var(--color-bg-white);
+            padding: 15px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Revisi untuk Logo Gambar */
+        .logo {
+            /* Menghapus gaya teks, akan diatur oleh gambar */
+            font-size: 0; /* Sembunyikan teks logo sebelumnya */
+            display: flex;
+            align-items: center;
+            height: 40px; /* Sesuaikan tinggi sesuai kebutuhan logo Anda */
+        }
+        
+        .logo img {
+            height: 100%; /* Gambar akan mengisi tinggi kontainer .logo */
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a:not(.cta-button-nav) {
+            text-decoration: none;
+            color: var(--color-text-dark);
+            font-weight: 500;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:not(.cta-button-nav):hover {
+            color: var(--color-accent);
+        }
+        
+        .nav-links a:not(.cta-button-nav):hover::after {
+            width: 100%;
+        }
+
+        .cta-button-nav {
+            background: linear-gradient(45deg, #F72B2B, #FF7F50);
+            color: var(--color-text-light);
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(231, 111, 81, 0.3);
+        }
+
+        .cta-button-nav:hover {
+            background-color: #D66048; /* sedikit lebih gelap */
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 600px; /* Diperbesar sedikit sesuai gambar baru */
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+            overflow: hidden;
+            /* Placeholder gambar latar belakang dengan overlay */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://placehold.co/1200x600/7B3F00/ffffff?text=Seni+Pertunjukan+Budaya+Jawa') no-repeat center center/cover;
+            /* Ganti dengan gambar latar hero Anda */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('Image/Background.png'); 
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 1000px;
+            width: 100%;
+            padding: 0 20px;
+            margin-right: auto;
+            margin-left: 100px; /* Menyesuaikan posisi teks ke kiri */
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 900;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 1s ease-out; /* Animasi */
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            max-width: 600px;
+            animation: fadeIn 1.5s ease-out; /* Animasi */
+        }
+
+        .cta-button-hero {
+            background-color: #FFFFFF;
+            color: #F72B2B;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 57px;
+            display: inline-block;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.5s forwards; /* Animasi */
+            opacity: 0; /* Mulai tersembunyi */
+            border: 1px solid #D9D9D9;
+        }
+
+        .cta-button-hero:hover {
+            background-color: #D66048;
+            transform: scale(1.03);
+            color: #ffffff;
+        }
+        
+        /* Animasi */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Section Pentingnya Budaya --- */
+        .importance-section {
+            background-color: var(--color-primary-light);
+            color: var(--color-text-dark);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Pola Ornamen di Latar Belakang (Seperti pada gambar) */
+        .importance-section::before,
+        .importance-section::after {
+            content: '';
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .importance-section::before {
+            /* Simulasi ornamen di kiri atas */
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 15px solid var(--color-primary-dark);
+            transform: rotate(-10deg);
+        }
+
+        .importance-section::after {
+            /* Simulasi ornamen di kanan bawah */
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: var(--color-primary-dark);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 50 0 L 100 50 L 50 100 L 0 50 Z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 50 0 L 100 50 L 50 100 L 0 50 Z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            transform: rotate(45deg);
+        }
+
+        .importance-section h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--color-text-light);
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--color-bg-white);
+            padding: 30px;
+            border-radius: 12px;
+            width: 30%;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            border-top: 5px solid var(--color-accent);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            color: var(--color-primary-dark);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        /* --- Profile Section --- */
+        .profile-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-light);
+        }
+
+        .profile-section h2 {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--color-primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .profile-section p.subtitle {
+            font-size: 1.1em;
+            color: var(--color-text-dark);
+            margin-bottom: 40px;
+        }
+
+        .profile-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .profile-images {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            transition: transform 0.5s ease-in-out, box-shadow 0.3s ease;
+            display: block;
+        }
+        
+        /* Penyesuaian gambar agar sesuai tata letak */
+        #img-prambanan {
+            grid-column: 1 / 3;
+            height: 250px; 
+        }
+        
+        .profile-images > div:not(#img-prambanan) img {
+            height: 150px;
+        }
+
+        .profile-image:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-text {
+            flex: 1.5;
+            padding-top: 15px;
+        }
+
+        .profile-text h3 {
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .profile-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* --- Highlight Section --- */
+        .highlight-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-white);
+        }
+
+        .highlight-section h2 {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--color-primary-dark);
+            margin-bottom: 40px;
+        }
+
+        .highlight-cards {
+            display: flex;
+            gap: 30px;
+        }
+
+        .highlight-card {
+            flex: 1;
+            background-color: var(--color-bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            color: var(--color-text-dark);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            border: 1px solid #ddd;
+        }
+
+        .highlight-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .highlight-image-wrapper {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .highlight-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .highlight-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .highlight-card-info {
+            padding: 15px;
+            min-height: 100px;
+        }
+
+        .highlight-card-info p {
+            font-size: 1.1em;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        /* --- Kategori Section --- */
+        .category-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-light);
+           -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        .category-section h2 {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--color-primary-dark);
+            margin-bottom: 40px;
+        }
+
+        .category-cards {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        .category-card {
+            min-width: 250px;
+            background-color: var(--color-bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-card-image {
+            width: 100%;
+            height: 150px;
+            background-color: #ddd;
+        }
+        
+        .category-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s;
+        }
+        
+        .category-card-text {
+            padding: 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: var(--color-primary-dark);
+        }
+
+        /* --- Footer REVISI --- */
+        footer {
+    background-color: white;
+    color: #333;
+    padding: 30px 5%;
+    border-top: 1px solid #ddd;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    text-size-adjust: 12px;
+}
+
+.footer-top-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 40px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.footer-logo img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-column h4 {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 1.1em;
+    color: black;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #FF7F54;
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.footer-column a {
+    color: #666;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #FF7F54;
+}
+
+.footer-column.kontak {
+    flex: 1.5;
+    max-width: 300px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.contact-info .icon {
+    font-size: 1.2em;
+    margin-right: 10px;
+    line-height: 1.5;
+}
+
+.footer-column.social-media ul {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-column.social-media ul li {
+    margin-bottom: 0;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.login-admin {
+    background-color: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.login-admin:hover {
+    background-color: #111;
+}
+
+
+        /* Media Queries untuk Responsif */
+        @media (max-width: 1024px) {
+            .hero-content {
+                margin-left: 50px;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            .cards-container {
+                flex-wrap: wrap;
+            }
+            .card {
+                width: 45%;
+            }
+            .profile-content {
+                flex-direction: column;
+            }
+            .highlight-cards {
+                flex-wrap: wrap;
+            }
+            .highlight-card {
+                flex: 1 1 45%;
+            }
+            
+            /* Footer Tablet */
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr); /* 3 kolom di tablet */
+            }
+            .footer-logo-section {
+                grid-column: 1 / 4; /* Logo ambil 3 kolom */
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-content {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links {
+                margin-top: 15px;
+                order: 1;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            .hero {
+                height: 500px;
+            }
+            .hero-content {
+                margin-left: 0;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2em;
+                text-align: center;
+            }
+            .hero p {
+                text-align: center;
+                max-width: unset;
+            }
+            .cta-button-hero {
+                display: block;
+                width: fit-content;
+                margin: 0 auto;
+            }
+            .card {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .profile-images {
+                grid-template-columns: 1fr;
+            }
+            #img-prambanan {
+                grid-column: 1 / 2;
+            }
+            .highlight-card {
+                flex: 1 1 100%;
+            }
+            
+            /* Footer Mobile */
+            .footer-content {
+                grid-template-columns: 1fr; /* 1 kolom di mobile */
+                padding-bottom: 20px;
+            }
+            .footer-logo-section {
+                grid-column: 1 / 2; /* Logo ambil 1 kolom */
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar --><nav class="navbar">
+        <div class="container navbar-content">
+            <a href="#" class="logo">
+                <!-- Sisipkan gambar logo Anda di sini --><img src="Image/Group 20.png" alt="Java Heritage Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="beranda.html">Beranda</a></li>
+                <li><a href="Jelajahi.html">Jelajahi</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="Tentangkami.html">Tentang Kami</a></li>
+                <li><a href="signuppage.html" class="cta-button-nav">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+   <header class="hero">
+        <div class="hero-content">
+            <h1>Mari Jelajahi Berbagai Warisan <br> Budaya Yang Ada di Pulau Jawa</h1>
+            <p>Jelajahi kearifan dan warisan budaya abadi yang bersemayam di Pulau Jawa.</p>
+            <a href="Jelajahi.html" class="cta-button-hero">Jelajahi</a>
+        </div>
+    </header>
+
+    <!-- Section Pentingnya Budaya --><section class="importance-section">
+        <div class="container">
+            <h2>Seberapa Penting Mempelajari Warisan Budaya?</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <h3>Menghargai Sejarah & Identitas Bangsa</h3>
+                    <p>Warisan budaya adalah jembatan yang menghubungkan kita dengan masa lalu. Dengan mempelajarinya, kita menghargai perjuangan dan berpikir nenek moyang, yang membantu membentuk identitas dan kebanggaan.</p>
+                </div>
+                <div class="card">
+                    <h3>Meningkatkan Persatuan dan Toleransi</h3>
+                    <p>Warisan budaya sering kali melambangkan nilai-nilai bersama. Mempelajari budaya dari berbagai suku di Jawa mendorong kita saling menghargai dan toleransi, yang sangat penting untuk membina kita hidup harmonis.</p>
+                </div>
+                <div class="card">
+                    <h3>Mendorong Inovasi dan Kreativitas</h3>
+                    <p>Budaya tidak hanya tentang masa lalu, tetapi juga merupakan sumber inspirasi tak terbatas. Mengadopsi keterampilan tradisional, kita bisa menciptakan sesuatu yang baru dan unik, sehingga menjaga agar budaya tetap hidup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Profile Section --><section class="profile-section">
+        <div class="container">
+            <h2>Profil.</h2>
+            <p class="subtitle">Selami lebih dalam tentang kekayaan sejarah dan filosofi di balik budaya Jawa.</p>
+            <div class="profile-content">
+                <div class="profile-images">
+                    <div class="profile-image" id="img-prambanan">
+                        <img src="Image/Rectangle 127.png" alt="Candi Prambanan">
+                    </div>
+                    <div class="profile-image">
+                        <img src="Image/Rectangle 20.png" alt="Arca Buddha">
+                    </div>
+                    <div class="profile-image">
+                        <img src="Image/Rectangle 21.png" alt="Penari Jawa">
+                    </div>
+                </div>
+                <div class="profile-text">
+                    <h3>Menelusuri Warisan Budaya Jawa</h3>
+                    <p>Pulau Jawa merupakan pusat peradaban dan budaya yang telah melahirkan banyak warisan dunia. Warisan ini mencakup berbagai aspek, mulai dari bangunan megah, seperti Candi Borobudur dan Prambanan, hingga seni pertunjukan adiluhung.</p>
+                    <p>Dari kerajinan batik dengan filosofi mendalam, tari-tarian klasik, hingga Wayang Kulit yang menjadi media penyampaian pesan moral. Setiap unsur budaya Jawa memiliki kisah dan makna yang luar biasa untuk dieksplorasi.</p>
+                    <p>Kami berkomitmen untuk menjadi portal terdepan yang mendokumentasikan, mempromosikan, dan melestarikan kekayaan budaya ini, memastikan warisan ini tetap abadi bagi generasi mendatang.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Section --><section class="highlight-section">
+        <div class="container">
+            <h2>Highlight</h2>
+            <div class="highlight-cards">
+                <a href="#" class="highlight-card">
+                    <div class="highlight-image-wrapper">
+                         <img src="https://images.unsplash.com/photo-1616125162686-770bf85622b9?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Motif Batik Parang">
+                    </div>
+                    <div class="highlight-card-info">
+                        <p>Motif Parang, sebuah simbol kebijaksanaan dan pengendalian diri.</p>
+                    </div>
+                </a>
+                <a href="#" class="highlight-card">
+                    <div class="highlight-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1620549146396-9024d914cd99?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Relief Borobudur">
+                    </div>
+                    <div class="highlight-card-info">
+                        <p>Sejarah Relief Mahakarya Candi Borobudur yang menyimpan kisah agung.</p>
+                    </div>
+                </a>
+                <a href="#" class="highlight-card">
+                    <div class="highlight-image-wrapper">
+                        <img src="Image/Rectangle 104.png" alt="Rumah Adat Joglo">
+                    </div>
+                    <div class="highlight-card-info">
+                        <p>Mengenal Rumah Adat Joglo Yogyakarta, simbol arsitektur Jawa klasik.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kategori Section --><section class="category-section">
+        <div class="container">
+            <h2>Kategori</h2>
+            <div class="category-cards">
+                <a href="#" class="category-card">
+                    <div class="category-card-image">
+                        <img src="Image/Rectangle 113.png" alt="Kategori Candi">
+                    </div>
+                    <div class="category-card-text">
+                        Candi
+                    </div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-card-image">
+                         <img src="https://images.unsplash.com/photo-1616125162686-770bf85622b9?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Kategori Batik">
+                    </div>
+                    <div class="category-card-text">
+                        Batik
+                    </div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-card-image">
+                         <img src="Image/Rectangle 115.png" alt="Kategori Kuliner">
+                    </div>
+                    <div class="category-card-text">
+                        Rumah adat
+                    </div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-card-image">
+                        <img src="Image/Rectangle 50.png" alt="Kategori Seni Tari">
+                    </div>
+                    <div class="category-card-text">
+                        Seni Tari
+                    </div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-card-image">
+                        <img src="https://home.hamzahbatik.co.id/wp-content/uploads/2025/04/4.png" alt="Kategori Senjata Tradisional">
+                    </div>
+                    <div class="category-card-text">
+                        Senjata Tradisional
+                    </div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-card-image">
+                        <img src="https://imgx.sonora.id/crop/0x0:0x0/x/photo/2021/11/02/anang_hermansyah_dan_ashanty_bik-20211102112057.jpg" alt="Kategori Upacara Adat">
+                    </div>
+                    <div class="category-card-text">
+                        Upacara Adat
+                    </div>
+                </a>
+                 <a href="#" class="category-card">
+                    <div class="category-card-image">
+                        <img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/78/2025/02/07/gamelan-4092522437.jpg" alt="Kategori Alat Musik Tradisional">
+                    </div>
+                    <div class="category-card-text">
+                        Alat Musik Tradisional
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer REVISI -->
+    <footer>
+    <div class="footer-top-wrapper">
+        <div class="footer-column kontak">
+            <div class="footer-logo">
+                <img src="Image/Group 20.png" alt="Logo JAVA HERITAGE">
+            </div>
+            <h4>Kontak</h4>
+            <p class="contact-info">
+                <span class="icon">📍</span> Jl. Tanimbar No. 22, Kelurahan Kasin, Kecamatan Klojen, Kota Malang, Jawa Timur.
+            </p>
+            <p class="contact-info">
+                <span class="icon">📧</span> <a href="mailto:javaheritageid@gmail.com">javaheritageid@gmail.com</a>
+            </p>
+            <p class="contact-info">
+                <span class="icon">📞</span> +62 857 3069 2590
+            </p>
+        </div>
+
+        <div class="footer-column beranda">
+            <h4>Beranda</h4>
+            <ul>
+                <li><a href="#">Pentingnya warisan budaya</a></li>
+                <li><a href="#">Profil</a></li>
+                <li><a href="#">Highlight</a></li>
+                <li><a href="#">Kategori</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column jelajahi-links">
+            <h4>Jelajahi</h4>
+            <ul>
+                <li><a href="#">Artikel</a></li>
+                <li><a href="#">Ulasan</a></li>
+                <li><a href="#">Pencarian</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column galeri-links">
+            <h4>Galeri</h4>
+            <ul>
+                <li><a href="#">Foto-foto warisan budaya</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column tentang-kami">
+            <h4>Tentang Kami</h4>
+            <ul>
+                <li><a href="#">Visi dan Misi</a></li>
+                <li><a href="#">Tujuan</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column social-media">
+            <h4>Social Media</h4>
+            <ul>
+                <li><a href="#"><img src="Image/instagram.svg" alt="Instagram" class="social-icon"></a></li>
+                <li><a href="#"><img src="Image/youtube.svg" alt="Youtube" class="social-icon"></a></li>
+                <li><a href="#"><img src="Image/Facebook.svg" alt="Facebook" class="social-icon"></a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2024 JAVA HERITAGE. All rights reserved.</p>
+        <a href="login-admin.html" class="login-admin">Login Admin</a>
+    </div>
+</footer>
+
+</body>
+</html>

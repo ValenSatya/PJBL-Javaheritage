@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter - Versi Rapi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="filter.css">
+</head>
+<body>
+
+
+<header>
+    <div class="logo">
+        <a href="Home.html"><img src="Image/Group 20.png" alt="Logo JAVA HERITAGE"></a>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="beranda copy.html">Beranda</a></li>
+                <li><a href="Jelajahi copy.html">Jelajahi</a></li>
+                <li><a href="galeri copy.html">Galeri</a></li>
+                <li><a href="Tentangkami copy.html">Tentang Kami</a></li>
+            <li>
+                <a href="profilakun.html" class="taffware-profile-link">
+                    <img src="https://i.pinimg.com/736x/d0/b0/ad/d0b0ad9455df702aa7dab8ab12b41a72.jpg" class="taffware-icon">
+                    Taffware
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+
+<section class="hero-jelajahi" id="jelajahi">
+    <div class="hero-overlay"> <div class="hero-content">
+            <h1 class="hero-title">JELAJAHI BERBAGAI ARTIKEL<br>
+                WARISAN BUDAYA JAWA
+            </h1>
+            
+        </div>
+       <div class="search-bar"> 
+ <img src="Image\search.svg" alt="Cari" class="search-icon">
+  <input type="text" placeholder="Cari berdasarkan...">
+ </div>
+    </div>
+</section>
+
+
+<div class="konten">
+
+    <aside class="sidebar">
+    <h3>Filter</h3>
+
+    <div class="filter-group">
+        <input type="checkbox" id="toggle-provinsi" class="filter-toggle" checked>
+        <label for="toggle-provinsi">Provinsi atau Wilayah</label> 
+        <ul>
+            <li>
+                <input type="checkbox" id="prov-jatim">
+                <label for="prov-jatim">Jawa Timur</label>
+            </li>
+            <li>
+                <input type="checkbox" id="prov-jateng" checked>
+                <label for="prov-jateng">Jawa Tengah</label>
+            </li>
+            <li>
+                <input type="checkbox" id="prov-jabar">
+                <label for="prov-jabar">Jawa Barat</label>
+            </li>
+            <li>
+                <input type="checkbox" id="prov-diy">
+                <label for="prov-diy">DIY Yogyakarta</label>
+            </li>
+            <li>
+                <input type="checkbox" id="prov-dki">
+                <label for="prov-dki">DKI Jakarta</label>
+            </li>
+            <li>
+                <input type="checkbox" id="prov-banten">
+                <label for="prov-banten">Banten</label>
+            </li>
+        </ul>
+    </div>
+
+    <div class="filter-group">
+        <input type="checkbox" id="toggle-kota" class="filter-toggle">
+        <label for="toggle-kota">Kota/Kabupaten</label>
+        <ul>
+             <li>
+                <input type="checkbox" id="kota-sby">
+                <label for="kota-sby">Surabaya</label>
+             </li>
+             <li>
+                <input type="checkbox" id="kota-bdg">
+                <label for="kota-bdg">Bandung</label>
+             </li>
+             <li>
+                <input type="checkbox" id="kota-smg">
+                <label for="kota-smg">Semarang</label>
+             </li>
+             <li>
+                <input type="checkbox" id="kota-mlg">
+                <label for="kota-mlg">Malang</label>
+             </li>
+             <li>
+                <input type="checkbox" id="kota-yk">
+                <label for="kota-yk">Yogyakarta</label>
+             </li>
+             <li>
+                <input type="checkbox" id="kota-mgl">
+                <label for="kota-mgl">Magelang</label>
+             </li>
+             <li>
+                <input type="checkbox" id="kota-mgl">
+                <label for="kota-mgl">Cirebon</label>
+             </li>
+        </ul>
+    </div>
+
+   <div class="filter-group">
+    <input type="checkbox" id="toggle-kategori" class="filter-toggle" checked>
+    <label for="toggle-kategori">Kategori</label>
+
+    <ul>
+        <li>
+            <input 
+                type="checkbox" 
+                id="kat-batik" 
+                class="filter-checkbox"
+                data-type="kategori" 
+                value="Batik"
+                checked
+            >
+            <label for="kat-batik">Batik</label>
+        </li>
+
+        <li>
+            <input 
+                type="checkbox" 
+                id="kat-rumah" 
+                class="filter-checkbox"
+                data-type="kategori" 
+                value="Rumah Adat"
+            >
+            <label for="kat-rumah">Rumah Adat</label>
+        </li>
+
+        <li>
+            <input 
+                type="checkbox" 
+                id="kat-tarian" 
+                class="filter-checkbox"
+                data-type="kategori" 
+                value="Tarian"
+            >
+            <label for="kat-tarian">Tarian</label>
+        </li>
+
+        <li>
+            <input 
+                type="checkbox" 
+                id="kat-candi" 
+                class="filter-checkbox"
+                data-type="kategori" 
+                value="Candi"
+            >
+            <label for="kat-candi">Candi</label>
+        </li>
+         <li>
+            <input 
+                type="checkbox" 
+                id="kat-senjata" 
+                class="filter-checkbox"
+                data-type="kategori" 
+                value="Senjata"
+            >
+            <label for="kat-senjata">Senjata</label>
+        </li>
+         <li>
+            <input 
+                type="checkbox" 
+                id="kat-alatmusik" 
+                class="filter-checkbox"
+                data-type="kategori" 
+                value="Alat Musik"
+            >
+            <label for="kat-alatmusik">Alat Musik</label>
+        </li>
+         <li>
+            <input 
+                type="checkbox" 
+                id="kat-upacaraadat" 
+                class="filter-checkbox"
+                data-type="kategori" 
+                value="Upacara Adat"
+            >
+            <label for="kat-upacaraadat">Upacara Adat</label>
+        </li>
+    </ul>
+</div>
+
+</aside>
+
+    <section class="jelajahi">
+
+        <h2>Pencarian Lebih Lanjut</h2>
+       
+        <div class="button-wrapper">
+    <div id="activeTags"></div>
+</div>
+        <div class="button-wrapper">
+             <div class="category"> 
+                <p>#Tagar</p> 
+                <button class="delete">×</button> 
+            </div>
+
+            <div class="kembali">
+                <div class="kotak-kembali">×</div>
+                <a href="Jelajahi copy.html"><p>Kembali</p></a>
+            </div>
+        </div>
+
+      
+        <div class="Populer-cards">
+          
+            <div class="card" data-kategori="rumah adat">
+            <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/01gf0aqdz8fsfn5b94s2hgpej8.jpg" alt="badak heuay">
+            <h3>Badak Heuay: Arsitektur Unik Rumah Adat Sunda</h3>
+            <p>Rumah tradisional Sunda di Jawa Barat dengan atap melengkung yang menyerupai badak sedang menguap, terbuat dari material alami seperti kayu dan bambu.</p>
+            <div class="card-profile">
+                <p class="username">Fanthech</p>
+                <img src ="https://images.unsplash.com/photo-1486326658981-ed68abe5868e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735" alt="Profile Picture" class="profile-picture">
+            </div>
+            </div>
+
+            <div class="card" data-kategori="tarian">
+            <img src="https://statik.tempo.co/data/2014/12/10/id_350822/350822_650.jpg" alt="cokek betawi">
+            <h3>Cokek Betawi: Tari dan Musik Rakyat Jakarta</h3>   
+            <p>Cokek adalah tarian khas Betawi yang diiringi musik Gambang Kromong. yang mengajak tamu untuk menari bersama dengan mengalungkan selendang.</p>
+            <div class="card-profile">
+                <p class="username">cinta budaya90</p>
+                <img src ="https://images.unsplash.com/photo-1544459500-bea8164a0d1b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+
+             <div class="card" data-kategori="tarian">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Menari_Topeng_Malang.jpg/1200px-Menari_Topeng_Malang.jpg" alt="Keraton Yogyakarta">
+            <h3>Tari Topeng Malangan</h3>
+            <p>Tari yang menggunakan topeng sebagai bagian dari pertunjukan, sering kali menceritakan kisah-kisah rakyat.</p>
+            <div class="card-profile">
+                <p class="username">king zilong990</p>
+                <img src ="https://i.pinimg.com/originals/78/7e/21/787e215b813eb9cf40e643c3921de382.jpg" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        </div>
+
+
+        <div class="Terbaru-cards">
+            <div class="card" data-kategori="batik">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQErS6Qjv61JrwH6sIn_DUjqIdRU1GlHbSICA&s" alt="Keraton Yogyakarta">
+            <h3>Batik Betawi: kain penuh warna</h3>
+            <p>Batik dengan pola yang unik dan berwarna cerah merah kuning dan hijau.</p>
+            <div class="card-profile">
+                <p class="username">tissk</p>
+                <img src ="https://plus.unsplash.com/premium_photo-1661963268465-6e586f17855c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+
+            <div class="card" data-kategori="candi">
+            <img src="https://asset.kompas.com/crops/cLcSGdHvqUmZizgPp1nKDkoCmiQ=/149x66:1131x720/1200x800/data/photo/2021/04/21/6080375496677.jpg" alt="Keraton Yogyakarta">
+            <h3>Candi Penataran: Keagungan Majapahit yang Abadi di Blitar</h3>
+            <p>Candi Penataran adalah candi Hindu terbesar di Jawa Timur yang dibangun pada masa Majapahit.</p>
+            <div class="card-profile">
+                <p class="username">gedung70</p>
+                <img src ="https://plus.unsplash.com/premium_photo-1761471068577-d3c2357f6b56?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=711" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+         <div class="card" data-kategori="senjata">
+             <img src="https://tribratanews.polri.go.id/web/image/blog.post/53582/image">
+             <h3>Keris: Senjata Tradisional Penuh Makna</h3>
+             <p>Keris adalah senjata tradisional Indonesia yang dikenal dengan bilahnya yang berliku dan dipercaya memiliki kekuatan magis.</p>
+            <div class="card-profile">
+                <p class="username">Barjo Ando</p>
+                <img src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsrtcL-ohLqyOxqChi1D-dGPV6zJ_6fvidEQ&s" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+    </div>
+
+            
+        
+         <div class="Terbaru-cards">
+           <div class="card" data-kategori="alat musik">
+           <img src="https://asset.kompas.com/crops/9KkkP0IIBbgXj6NtRfKZIThkmk4=/0x91:1000x591/375x240/data/photo/2019/12/14/5df48b6692b3a.jpg">
+            <h3>Angklung: Alat Musik Tradisional Jawa Barat</h3>
+            <p>Angklung adalah alat musik tradisional yang terbuat dari bambu dan dimainkan dengan cara digoyangkan.</p>
+            <div class="card-profile">
+                <p class="username">Lenathea</p>
+                <img src ="https://i.pinimg.com/736x/bd/f0/6a/bdf06ac60e051c0daf005fcd9737b77a.jpg" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        <div class="card" data-kategori="upacara adat">
+            <img src="https://imgx.sonora.id/crop/0x0:0x0/x/photo/2021/11/02/anang_hermansyah_dan_ashanty_bik-20211102112057.jpg" alt="Keraton Yogyakarta">
+            <h3>Tedak Sinten</h3>
+            <p>Tedak Sinten adalah upacara adat Jawa yang merayakan bayi yang baru lahir pada usia 7 bulan.</p>
+            <div class="card-profile">
+                <p class="username">Ruri Sinaga</p>
+                <img src ="https://static.wikia.nocookie.net/ruridragon/images/0/0f/Ruri_Aoki_Manga_Portrait.png/revision/latest?cb=20231013200425" alt="Profile Picture" class="profile-picture">
+            </div>
+            
+        </div>
+        <div class="card" data-kategori="alat musik">
+            <img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/78/2025/02/07/gamelan-4092522437.jpg" alt="Keraton Yogyakarta">
+           <h3>Gamelan Jawa: Simfoni Tradisional yang Memukau</h3>
+            <p>Gamelan adalah ansambel musik tradisional Jawa yang terdiri dari berbagai
+            instrumen seperti gong, kendang, dan saron.</p>
+            <div class="card-profile">
+                <p class="username">Waguri9090</p>
+                <img src ="https://getpersonality.com/_next/image?url=https%3A%2F%2Fstatic1.personality-database.com%2Fprofile_images%2Fad81322af1e3429981cf071a8d7172ea.png&w=3840&q=75" alt="Profile Picture" class="profile-picture">
+            </div>
+        </div>
+        </div>
+    </section>
+</div>
+
+
+<div class="pagination">
+    <button>Sebelumnya</button>
+    <a href="filter.html"><button>1</button></a>
+    <button class="active">2</button>
+    <button>3</button>
+    <button>4</button>
+    <button>5</button>
+    <button>Selanjutnya</button>
+</div>
+
+
+
+<footer>
+    <div class="footer-top-wrapper">
+        <div class="footer-column kontak">
+            <div class="footer-logo">
+                <img src="Image/Group 20.png" alt="Logo JAVA HERITAGE">
+            </div>
+            <h4>Kontak</h4>
+            <p class="contact-info">
+                <span class="icon">📍</span> Jl. Tanimbar No. 22, Kelurahan Kasin, Kecamatan Klojen, Kota Malang, Jawa Timur.
+            </p>
+            <p class="contact-info">
+                <span class="icon">📧</span> <a href="mailto:javaheritageid@gmail.com">javaheritageid@gmail.com</a>
+            </p>
+            <p class="contact-info">
+                <span class="icon">📞</span> +62 857 3069 2590
+            </p>
+        </div>
+
+        <div class="footer-column beranda">
+            <h4>Beranda</h4>
+            <ul>
+                <li><a href="#">Pentingnya warisan budaya</a></li>
+                <li><a href="#">Profil</a></li>
+                <li><a href="#">Highlight</a></li>
+                <li><a href="#">Kategori</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column jelajahi-links">
+            <h4>Jelajahi</h4>
+            <ul>
+                <li><a href="#">Artikel</a></li>
+                <li><a href="#">Ulasan</a></li>
+                <li><a href="#">Pencarian</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column galeri-links">
+            <h4>Galeri</h4>
+            <ul>
+                <li><a href="#">Foto-foto warisan budaya</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column tentang-kami">
+            <h4>Tentang Kami</h4>
+            <ul>
+                <li><a href="#">Visi dan Misi</a></li>
+                <li><a href="#">Tujuan</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column social-media">
+            <h4>Social Media</h4>
+            <ul>
+                <li><a href="#"><img src="Image/instagram.svg" alt="Instagram" class="social-icon"></a></li>
+                <li><a href="#"><img src="Image/youtube.svg" alt="Youtube" class="social-icon"></a></li>
+                <li><a href="#"><img src="Image/Facebook.svg" alt="Facebook" class="social-icon"></a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2024 JAVA HERITAGE. All rights reserved.</p>
+        <a href="login-admin.html" class="login-admin">Login Admin</a>
+    </div>
+</footer>
+<script>
+const checkboxes = document.querySelectorAll('.filter-checkbox');
+const tagContainer = document.getElementById('activeTags');
+const cards = document.querySelectorAll('.card');
+
+// Buat tag
+function updateTags() {
+    tagContainer.innerHTML = "";
+
+    checkboxes.forEach(cb => {
+        if (cb.checked) {
+            const value = cb.value;
+
+            const tag = document.createElement("div");
+            tag.className = "tag";
+            tag.textContent = value;
+
+            const close = document.createElement("button");
+            close.textContent = "×";
+
+            close.onclick = () => {
+                cb.checked = false;
+                updateTags();
+                applyFilter();
+            };
+
+            tag.appendChild(close);
+            tagContainer.appendChild(tag);
+
+            setTimeout(() => tag.classList.add("show"), 10);
+        }
+    });
+}
+
+// Filter kartu
+function applyFilter() {
+    const active = {
+        provinsi: [],
+        kota: [],
+        kategori: []
+    };
+
+    // Ambil semua checkbox yang dicentang
+    checkboxes.forEach(cb => {
+        if (cb.checked) {
+            active[cb.dataset.type].push(cb.value.toLowerCase());
+        }
+    });
+
+    cards.forEach(card => {
+        const provinsi = card.dataset.provinsi;
+        const kota = card.dataset.kota;
+        const kategori = card.dataset.kategori;
+
+        let show = true;
+
+        if (active.provinsi.length && !active.provinsi.includes(provinsi)) show = false;
+        if (active.kota.length && !active.kota.includes(kota)) show = false;
+        if (active.kategori.length && !active.kategori.includes(kategori)) show = false;
+
+        card.style.display = show ? "block" : "none";
+    });
+}
+
+// Event
+checkboxes.forEach(cb => {
+    cb.addEventListener("change", () => {
+        updateTags();
+        applyFilter();
+    });
+});
+
+// Load awal
+updateTags();
+applyFilter();
+</script>
+
+
+
+
+</body>
+</html>

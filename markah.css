@@ -1,0 +1,591 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #f7f7f7;
+    font-family: 'nunito sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.page-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.content-wrap {
+    flex-grow: 1;
+}
+
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px 5%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.logo img {
+    height: 35px;
+    width: auto;
+}
+
+nav .navbar ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav .navbar ul li {
+    margin-left: 20px;
+}
+
+nav .navbar ul li a {
+    padding: 8px 10px;
+    transition: color 0.3s;
+    font-weight: 600;
+}
+
+nav .navbar ul li a:hover {
+    color: #FF7F54; 
+}
+
+.nav-links a:not(.taffware-profile-link) {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    padding: 10px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:not(.taffware-profile-link):hover {
+    color: var(--color-accent);
+}
+
+.nav-links a:not(.taffware-profile-link):hover::after {
+    width: 100%;
+}
+
+/* --- Gaya Baru untuk Elemen Profil (Menggantikan CTA Button) --- */
+.profile-element {
+    margin-left: 30px;
+}
+
+.taffware-profile-link {
+    background: none ;
+    color: var(--color-text-dark);
+    padding: 0; 
+    border-radius: 0;
+    text-decoration: none;
+    font-weight: 500;
+    
+    display: flex;
+    align-items: center;
+    box-shadow: none;
+    transition: none;
+    transform: none;
+}
+
+.taffware-profile-link:hover {
+    color: var(--color-text-dark);
+    transform: none;
+}
+
+.taffware-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    display: block;
+    margin-left: 20px;
+}
+
+
+.account-page-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+}
+
+.account-content {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-content h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+div[style="display:flex; width: 100%;"] {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    margin-top: 20px;
+    max-height: 70vh;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background-color: white;
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 8px;
+    margin-right: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);  
+    max-height: 70vh;
+    height: auto;
+}
+
+.settings-label {
+    font-size: 14px;
+    color: #888;
+    padding: 0 40px;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+    font-weight: bold;
+    padding-bottom: 20px;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 15px 40px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sidebar nav ul li.active a {
+    background-color: #181818;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: bold;
+    margin: 10px 10px;
+    padding: 15px 25px;
+}
+
+.logout {
+    padding: 20px 30px;
+    text-align: left;
+}
+
+.logout-link {
+    color: #e53935;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.bookmark-content-area {
+    flex-grow: 0;
+    background-color: rgb(255, 255, 255);
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.mark-container {
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.mark-container h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    /* Sticky properties untuk Judul */
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 5;
+    /* Padding judul */
+    padding: 15px 30px 15px 30px;
+    margin-bottom: 0; /* Hapus margin bawah agar border menempel */
+    border-bottom: 1px solid #eee;
+}
+
+.scrollable-content {
+    overflow-y: auto;
+    flex-grow: 1;
+    /* Padding untuk konten yang di-scroll */
+    padding: 30px 30px 30px 30px;
+}
+
+.marked-article-card {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px 0;
+    margin-bottom: 16px;
+    background-color: #ffffff;
+    gap: 20px;
+    border: 1px solid #e9e9e9;
+    border-radius: 20px;
+    box-shadow: rgba(103, 103, 103, 0.1) 0px 1px 2px 0px;
+   height: auto;
+}
+
+.marked-article-card:last-child {
+    margin-bottom: 0;
+    gap: 20px;
+}
+
+.article-text-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: auto;
+}
+
+.article-text-content .judul {
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 3px 0;
+    line-height: 1.3;
+}
+
+.article-text-content .deskripsi-singkat {
+    font-size: 0.95em;
+    color: #333;
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+   
+}
+
+.see-article {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.95em;
+    color: #FF7F54;
+    cursor: pointer;
+    width: fit-content;
+    transition: color 0.3s;
+}
+
+.see-article:hover {
+    color: #F72B2B;
+}
+
+.see-article p {
+    color: inherit;
+    margin: 0;
+}
+
+.see-article svg {
+    width: 24px;
+    height: 24px;
+    fill: #FF7F54;
+    transition: fill 0.3s;
+    transform: none;
+}
+
+.see-article:hover svg {
+    fill: #F72B2B;
+}
+
+.thumbnail {
+    flex-shrink: 0;
+    width: 250px;
+    height: 160px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-right: 20px;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+footer {
+    background-color: white;
+    color: #333;
+    padding: 30px 5%;
+    border-top: 1px solid #ddd;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    text-size-adjust: 12px;
+    max-width: 1920px;
+    width: auto;
+    
+}
+
+.footer-top-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 40px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.footer-logo img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-column h4 {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 1.1em;
+    color: black;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #FF7F54;
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.footer-column a {
+    color: #666;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #FF7F54;
+}
+
+.footer-column.kontak {
+    flex: 1.5;
+    max-width: 300px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.contact-info .icon {
+    font-size: 1.2em;
+    margin-right: 10px;
+    line-height: 1.5;
+}
+
+.footer-column.social-media ul {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-column.social-media ul li {
+    margin-bottom: 0;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.login-admin {
+    background-color: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.login-admin:hover {
+    background-color: #111;
+}
+
+
+@media (max-width: 992px) {
+    div[style="display:flex; width: 100%;"] {
+        max-height: none;
+    }
+    .sidebar {
+        max-height: none;
+        overflow-y: visible;
+    }
+    .scrollable-content {
+        overflow-y: visible;
+    }
+
+    header {
+        padding: 10px 3%;
+    }
+    .footer-top-wrapper {
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    .footer-column {
+        flex: 0 1 calc(50% - 20px);
+        margin-bottom: 20px;
+    }
+    .footer-column.kontak {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    div[style="display:flex; width: 100%;"] {
+        max-height: none;
+    }
+    .sidebar {
+        max-height: none;
+        overflow-y: visible;
+    }
+    .scrollable-content {
+        overflow-y: visible;
+        padding: 30px 15px 15px 15px;
+    }
+    .mark-container h1 {
+        padding: 15px 15px 10px 15px;
+        margin-bottom: 15px;
+    }
+
+    .marked-article-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .article-text-content {
+        order: 1;
+        width: 100%;
+    }
+
+    .thumbnail {
+        order: 0;
+        width: 100%;
+        height: 200px;
+    }
+
+    .see-article {
+        align-self: flex-start;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav .navbar ul {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    nav .navbar ul li {
+        margin: 5px 10px;
+    }
+
+    .account-page-wrapper {
+        padding: 30px 0;
+    }
+
+    div[style="display:flex; width: 100%;"] {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px 0;
+        margin-right: 0;
+    }
+
+    .settings-label {
+        padding: 0 15px;
+    }
+
+    .sidebar nav ul li a,
+    .sidebar nav ul li.active a {
+        padding: 10px 15px;
+        margin: 5px 10px;
+    }
+
+    .logout {
+        padding: 10px 15px;
+    }
+
+    .footer-top-wrapper {
+        flex-direction: column;
+    }
+    .footer-column {
+        flex: 1 1 100%;
+        min-width: auto;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .login-admin {
+        order: -1;
+    }
+}

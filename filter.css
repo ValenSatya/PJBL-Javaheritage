@@ -1,0 +1,616 @@
+/* ====== GLOBAL RESET ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Nunito Sans", sans-serif;
+}
+body {
+  font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.6;
+    background-color: #ffffff;
+    color: #212427;
+}
+
+/* ====== HEADER ====== */
+header {
+  background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px 5%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo img {
+    height: 35px;
+    width: auto;
+}   
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  align-items: center;
+}
+nav ul li a {
+  text-decoration: none;
+  font-size: 17px;
+  color: #2c2c2c;
+  padding: 8px 10px;
+   font-weight: 600;
+    transition: color 0.3s;
+}
+.taffware-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+
+.hero-jelajahi {
+    height: 80vh; 
+    min-height: 500px;
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center; 
+    position: relative; 
+    overflow: hidden;
+    padding-left: 10%; 
+}
+
+
+.hero-jelajahi::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 130%;
+    height: 100%;
+    background-image: url('Image/Gemini_Generated_Image_itm5veitm5veitm5.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(0, 0, 0, 0.4); 
+    mix-blend-mode: multiply;
+    z-index: 1;
+}
+
+.hero-content, .search-bar {
+    position: relative;
+    z-index: 2;
+    color: white;
+    
+}
+
+.hero-content {
+    margin-bottom: 20px;
+    padding: 0; 
+    width: 100%;
+    max-width: 600px; 
+    text-align: left; 
+}
+
+.hero-title {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 3em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeInDown 1s ease-out; /* Animasi */
+}
+
+.hero-subtitle {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-top: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1.5s ease-out; /* Animasi */
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 50px; 
+    padding: 0;    
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;  
+    overflow: hidden; 
+}
+
+.hero-overlay { 
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start; 
+}
+.jelajahi {
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.jelajahi > .search {
+    display: flex;
+    justify-content: space-between; 
+    margin-bottom: 20px;
+    padding-bottom: 0; 
+    border-bottom: none; 
+}
+
+
+.jelajahi > .search h2 {
+    font-size: 2.5em;
+    margin: 0; 
+    flex-shrink: 0; 
+    color: black;   
+    display: inline-block; 
+    padding-bottom: 0; 
+    border-bottom: none; 
+    margin-right: 30px; 
+}
+
+
+.search-field-wrapper { 
+   
+    position: relative;
+    flex-grow: 1; 
+    max-width: 500px; 
+    border: none;
+}
+
+
+.search-bar input[type="text"] {
+    border: none;
+    outline: none;
+    flex-grow: 1;  
+    padding: 10px 20px 10px 60px;   
+    font-size: 1em;
+    font-family: 'Nunito Sans', sans-serif;
+    color: #333;
+}
+
+
+.search-bar input[type="text"]:focus {
+    box-shadow: none;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;   
+    transform: translateY(-50%);
+    width: 30px; 
+    height: 30px;
+    fill: #888; 
+    pointer-events: none; 
+    z-index: 10;
+}
+
+.jelajahi h3,
+.jelajahi h2:not(.search h2) { 
+    font-size: 1.8em;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+/* ====== LAYOUT ====== */
+.konten {
+  display: flex;
+  gap: 10px;
+  padding: 40px 10px;
+}
+
+/* ======================================================= */
+/* == CSS YANG ANDA BERIKAN + TAMBAHAN STICKY & TOGGLE  == */
+/* ======================================================= */
+
+.sidebar {
+    width: 350px;
+    padding: 15px;
+    border: 1px solid #cbcbcb;
+    border-radius: 12px;
+    height: fit-content;
+    background: #ffffff;
+
+    /* == PROPERTI STICKY (MELEKAT) == */
+    position: sticky;
+    top: 20px; 
+    /* ============================== */
+}
+.sidebar h3 {
+    margin-bottom: 10px;    
+}
+.filter-group {
+    margin-top: 20px;
+    background-color: #ffffff;
+    padding: 0; /* Hapus padding luar di sini */
+    border-radius: 8px;
+    border: 1px solid #cbcbcb;
+    overflow: hidden; /* PENTING untuk animasi toggle */
+}
+
+/* 1. STYLING HEADER FILTER (TOGGLE TRIGGER) */
+.filter-group label { /* Menggunakan <label> sebagai pengganti <h4> yang clickable */
+    font-size: 15px;
+    padding: 15px 10px 15px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0; /* Pastikan tidak ada margin */
+}
+
+/* 2. STYLING DAFTAR FILTER (DROPDOWN CONTENT) */
+.filter-group ul {
+    list-style: none;
+    padding: 0 10px;
+    
+    /* == Properti Awal: Tersembunyi == */
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease-out, opacity 0.3s ease-out;
+    overflow: hidden;
+}
+
+.filter-group li {
+    padding: 6px 0;
+    font-size: 15px;
+    border-bottom: 1px solid #cbcbcb;
+    cursor: pointer;
+}
+.filter-group li:last-child {
+    border-bottom: none;
+    padding-bottom: 10px;
+}
+.filter-toggle {
+    display: none;
+}
+.filter-group label::after {
+    content: '';
+    font-size: 0.7em;
+    transition: transform 0.3s ease;
+}
+.filter-toggle:checked ~ ul {
+    max-height: 500px; 
+    opacity: 1;
+    padding-top: 5px; 
+}
+
+/* Saat Checkbox Dicentang, Putar Panah */
+.filter-toggle:checked ~ label::after {
+    transform: rotate(180deg);
+}
+
+/* Menyesuaikan LI agar elemen label/checkbox masuk dengan rapi */
+.filter-group li {
+    display: flex;
+    align-items: center;
+    padding: 1px 0;
+}
+.filter-group li:last-child {
+    border-bottom: none;
+}
+
+/* Styling untuk LABEL (Area yang di-klik) */
+.filter-group li label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    cursor: pointer;
+    
+}
+
+.filter-group li label:hover {
+   
+    background-color: #f0f0f0; 
+}
+
+/* TAMPILKAN KEMBALI CHECKBOX ASLI */
+.filter-group li input[type="checkbox"] {
+     
+    margin-right: 8px;
+    
+}
+
+
+
+/* ===== MAIN CONTENT ===== */
+.jelajahi {
+  flex: 1;
+}
+.jelajahi h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+.tag {
+    display: inline-flex;
+    align-items: center;
+    background: black;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-right: 8px;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: 0.25s ease;
+}
+
+.tag.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tag button {
+    margin-left: 8px;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+}
+
+.tag.hide {
+    opacity: 0;
+    transform: translateY(-5px);
+}
+
+.button-wrapper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.category { background: #000000; 
+    padding: 6px 14px; 
+    border-radius: 23px;
+     display: flex; 
+     align-items: center; 
+     gap: 8px; 
+     color:#F4F4F4;
+     }
+
+.delete {
+  border: none;
+  background: none;
+  font-size: 17px;
+  cursor: pointer;
+   color:#F4F4F4;
+}
+.kembali {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+ 
+}
+.kembali p {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 4px 12px;
+    border-radius: 23px;
+    background-color: #000;
+    font-size: 16px;
+}
+a {
+    text-decoration: none;
+}
+.kotak-kembali {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F4F4F4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+
+/* ===== CARDS ===== */
+.Populer-cards, .Terbaru-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.card {
+    background-color: none;
+    border-radius: 5px; 
+    overflow: auto;
+    width: 100%;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+.card img {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover;
+    border-radius: 5px;
+}
+.card h3 {
+    font-size: 1.3em;
+    margin: 5px 15px 5px 15px;
+    color: #000000;
+}
+.card p {
+   font-size: 0.9em;
+    padding: 0 15px 15px 15px;
+    color: #666;
+    justify-content: center;
+}
+.card-profile {
+   margin-top: -10px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+.card-profile .profile-picture {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; 
+    object-fit: cover; 
+    
+    
+}
+.card-profile .username {
+    font-size: 0.85rem;
+    color: #666; 
+    font-weight: 500;
+    margin: 0; 
+    padding-top: 10px;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== PAGINATION ===== */
+.pagination {
+  margin: 10px 30px 50px 300px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.pagination button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+}
+.pagination .active {
+  background: #000;
+  color: white;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: white;
+    color: #333;
+    padding: 30px 5%;
+    border-top: 1px solid #ddd;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    text-size-adjust: 12px;
+}
+
+.footer-top-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 40px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.footer-logo img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-column h4 {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 1.1em;
+    color: black;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #FF7F54;
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.footer-column a {
+    color: #666;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #FF7F54;
+}
+
+.footer-column.kontak {
+    flex: 1.5;
+    max-width: 300px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.contact-info .icon {
+    font-size: 1.2em;
+    margin-right: 10px;
+    line-height: 1.5;
+}
+
+.footer-column.social-media ul {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-column.social-media ul li {
+    margin-bottom: 0;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.login-admin {
+    background-color: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.login-admin:hover {
+    background-color: #111;
+}
